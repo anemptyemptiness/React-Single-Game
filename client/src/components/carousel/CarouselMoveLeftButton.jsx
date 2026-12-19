@@ -14,7 +14,7 @@ export function CarouselMoveLeftButton({
           setCarouselOffset(offsetValuePx * 0);
           setTransitionTransform("transition-transform");
         }}
-        isDisabled={isdisabled}
+        disabled={isdisabled}
       >
         <img src={leftChevronImg} alt="left-chevron-pic" />
       </button>

@@ -1,4 +1,4 @@
-import { MoveRow } from "./MoveRow";
+import { MoveRow } from "./MovableRow";
 import { useSortable, isSortable } from "@dnd-kit/react/sortable";
 import { DragDropProvider } from "@dnd-kit/react";
 
