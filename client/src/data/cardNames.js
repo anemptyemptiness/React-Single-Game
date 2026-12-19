@@ -1,0 +1,25 @@
+import { v4 as uuidv4 } from "uuid";
+
+export const cardNames = [
+    { id: uuidv4(), title: "Огонь", visible: true },
+    { id: uuidv4(), title: "Вода", visible: true },
+    { id: uuidv4(), title: "Молния", visible: true },
+    { id: uuidv4(), title: "Лёд", visible: true },
+    { id: uuidv4(), title: "Тень", visible: true },
+    { id: uuidv4(), title: "Дракон", visible: true },
+    { id: uuidv4(), title: "Феникс", visible: true },
+    { id: uuidv4(), title: "Титан", visible: true },
+    { id: uuidv4(), title: "Осирис", visible: true },
+    { id: uuidv4(), title: "Анубис", visible: true },
+    { id: uuidv4(), title: "Один", visible: true },
+    { id: uuidv4(), title: "Зевс", visible: true },
+    { id: uuidv4(), title: "Буря", visible: true },
+    { id: uuidv4(), title: "Метеор", visible: true },
+    { id: uuidv4(), title: "Кристалл", visible: true },
+    { id: uuidv4(), title: "Яд", visible: true },
+    { id: uuidv4(), title: "Призрак", visible: true },
+    { id: uuidv4(), title: "Самурай", visible: true },
+    { id: uuidv4(), title: "Киборг", visible: true },
+    { id: uuidv4(), title: "Вулкан", visible: true },
+    { id: uuidv4(), title: "Вихрь", visible: true },
+];
