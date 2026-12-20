@@ -1,9 +1,9 @@
 import { GameHeader } from "./GameHeader";
 import { GameBody } from "./GameBody";
 import { GameFooter } from "./GameFooter";
-import { useEffect, useState } from "react";
-import { apiStartGame } from "../../api/game";
+import { useCallback, useEffect, useState } from "react";
 import { RoundState } from "./states/RoundState";
+import { apiCheckComputerChoice, apiFinishGame, apiStartGame } from "../../api/game";
 
 export function GamePanel({ gameButtons, settingsVersion }) {
   const [personChoice, setPersonChoice] = useState();
@@ -11,29 +11,71 @@ export function GamePanel({ gameButtons, settingsVersion }) {
   const [secret, setSecret] = useState();
   const [roundId, setRoundId] = useState();
   const [roundState, setRoundState] = useState(RoundState.LOADING);
+  const [computerChoice, setComputerChoice] = useState();
+  const [gameResult, setGameResult] = useState();
+
+  console.log(roundState);
+  console.log(personChoice);
+
+  const startGame = useCallback(async () => {
+    try {
+      const resp = await apiStartGame({
+        cardList: gameButtons.map((button) => button.title),
+      });
+
+      setComputerChoiceHex(resp.computerChoiceHex);
+      setSecret(resp.secret);
+      setRoundId(resp.roundId);
+      setRoundState(RoundState.READY);
+
+      return resp;
+    } catch (error) {
+      console.log(`start game: ${error}`);
+    }
+  }, [gameButtons])
+
+  const finishGame = useCallback(async () => {
+    try {
+      console.log("FINISH CALLED");
+      setRoundState(RoundState.PENDING);
+
+      const resp = await apiFinishGame({
+        cardList: gameButtons.map((button) => button.title),
+        personChoice: personChoice,
+        roundId: roundId,
+      });
+
+      setGameResult(resp.result);
+      setRoundState(RoundState.FINISHED);
+      setPersonChoice(null);
+
+      return resp;
+    } catch (error) {
+      setRoundState(RoundState.READY);
+      console.log(`start game: ${error}`);
+    }
+  }, [gameButtons, personChoice, roundId])
+
+  const checkComputerChoice = useCallback(async () => {
+    try {
+      const resp = await apiCheckComputerChoice({
+        computerChoiceHex: computerChoiceHex,
+        roundId: roundId,
+      });
+
+      setComputerChoice(resp.computerChoice);
+    } catch (error) {
+      console.log(`check computer choice: ${error}`);
+    }
+  }, [computerChoiceHex, roundId])
 
   useEffect(() => {
-    const startGame = async () => {
-      try {
-        const resp = await apiStartGame({
-          cardList: gameButtons.map((button) => button.title),
-        });
+    const f = async () => {
+      await startGame();
+    }
 
-        setComputerChoiceHex(resp.computerChoiceHex);
-        setSecret(resp.secret);
-        setRoundId(resp.roundId);
-
-      } catch (error) {
-        console.log(`start game: ${error}`);
-      }
-    };
-
-    startGame();
-  }, [gameButtons]);
-
-  if (computerChoiceHex && personChoice && roundState !== RoundState.READY) {
-    setRoundState(RoundState.READY);
-  }
+    f();
+  }, [startGame]);
 
   return (
     <>
@@ -41,19 +83,21 @@ export function GamePanel({ gameButtons, settingsVersion }) {
         <GameHeader />
         <GameBody
           gameButtons={gameButtons}
+          personChoice={personChoice}
           setPersonChoice={setPersonChoice}
-          settingsVersion={settingsVersion}
           roundState={roundState}
-          setRoundState={setRoundState}
+          settingsVersion={settingsVersion}
         />
         <GameFooter
-          secret={secret}
-          computerChoiceHex={computerChoiceHex}
-          personChoice={personChoice}
-          roundId={roundId}
-          gameButtons={gameButtons}
           roundState={roundState}
-          setRoundState={setRoundState}
+          personChoice={personChoice}
+          computerChoiceHex={computerChoiceHex}
+          secret={secret}
+          computerChoice={computerChoice}
+          gameResult={gameResult}
+          startGame={startGame}
+          finishGame={finishGame}
+          checkComputerChoice={checkComputerChoice}
         />
       </div>
     </>

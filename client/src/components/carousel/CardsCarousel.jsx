@@ -2,7 +2,12 @@ import { useState } from "react";
 import { CarouselMoveLeftButton } from "./CarouselMoveLeftButton";
 import { CarouselMoveRightButton } from "./CarouselMoveRightButton";
 
-export function CardsCarousel({ gameButtons, setPersonChoice }) {
+export function CardsCarousel({
+  gameButtons,
+  setPersonChoice,
+  roundState,
+  personChoice,
+}) {
   const buttonsLength = gameButtons.length;
   const cardsPerWindow = 3;
   const cardsToRender =
@@ -28,7 +33,7 @@ export function CardsCarousel({ gameButtons, setPersonChoice }) {
 
   return (
     <>
-      <div className="flex justify-center items-center">
+      <div className="flex items-center justify-center">
         {buttonsLength > cardsPerWindow && (
           <CarouselMoveLeftButton
             offsetValuePx={offsetValuePx}

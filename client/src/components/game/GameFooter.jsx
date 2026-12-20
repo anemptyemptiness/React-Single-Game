@@ -1,90 +1,89 @@
-import { useState } from "react";
-import { apiFinishGame } from "../../api/game";
 import { RoundState } from "./states/RoundState";
 
 export function GameFooter({
-  secret,
-  computerChoiceHex,
-  personChoice,
-  roundId,
-  gameButtons,
   roundState,
-  setRoundState,
+  personChoice,
+  computerChoiceHex,
+  secret,
+  computerChoice,
+  gameResult,
+  startGame,
+  finishGame,
+  checkComputerChoice,
 }) {
   return (
     <>
       <div className="flex flex-col items-center justify-center">
-        <HMAC
-          computerChoiceHex={computerChoiceHex}
-          secret={secret}
-          roundState={roundState}
-        />
-        <FinishGame
-          gameButtons={gameButtons}
-          roundId={roundId}
-          personChoice={personChoice}
-          roundState={roundState}
-          setRoundState={setRoundState}
-        />
+        {roundState === RoundState.READY && (
+          <HMAC computerChoiceHex={computerChoiceHex} secret={secret} />
+        )}
+        {roundState === RoundState.READY && (
+          <FinishGame onClick={finishGame} isDisabled={personChoice === undefined} />
+        )}
+        {roundState === RoundState.FINISHED && (
+          <GameResult gameResult={gameResult} computerChoice={computerChoice} />
+        )}
+        {roundState === RoundState.FINISHED && (
+          <RestartGame onClick={startGame} />
+        )}
+        {roundState === RoundState.FINISHED && (
+          <CheckComputerChoice onClick={checkComputerChoice} />
+        )}
       </div>
     </>
   );
 }
 
-function FinishGame({
-  gameButtons,
-  roundId,
-  personChoice,
-  roundState,
-  setRoundState,
-}) {
-  const [gameResult, setGameResult] = useState();
-
-  const onClick = () => {
-    const finishGame = async () => {
-      try {
-        const resp = await apiFinishGame({
-          cardList: gameButtons.map((button) => button.title),
-          personChoice: personChoice,
-          roundId: roundId,
-        });
-
-        setGameResult(resp.result);
-      } catch (error) {
-        console.log(`start game: ${error}`);
-      }
-    };
-
-    setRoundState(RoundState.PENDING);
-    finishGame();
-    setRoundState(RoundState.FINISHED);
-  };
-
+function FinishGame({ onClick, isDisabled }) {
   return (
     <>
-      {roundState === RoundState.READY && (
-        <div>
-          <div>
-            <button onClick={onClick}>Сразиться</button>
-          </div>
-          <div>
-            {roundState === RoundState.FINISHED && <p>Result: {gameResult}</p>}
-          </div>
-        </div>
-      )}
+      <div>
+        <button onClick={onClick} disabled={isDisabled}>
+          Сразиться
+        </button>
+      </div>
     </>
   );
 }
 
-function HMAC({ computerChoiceHex, secret, roundState }) {
+function GameResult({ gameResult, computerChoice }) {
   return (
     <>
-      {roundState === RoundState.READY && (
-        <div>
-          <p>{computerChoiceHex}</p>
-          <p>{secret}</p>
-        </div>
-      )}
+      <div>
+        <p>{gameResult}</p>
+        <p>{computerChoice}</p>
+      </div>
+    </>
+  );
+}
+
+function RestartGame({ onClick }) {
+  return (
+    <>
+      <div>
+        <button onClick={onClick}>Сыграть ещё</button>
+      </div>
+    </>
+  );
+}
+
+function CheckComputerChoice({ onClick }) {
+  return (
+    <>
+      <div>
+        <button onClick={onClick}>Проверить результат</button>
+      </div>
+    </>
+  );
+}
+
+function HMAC({ computerChoiceHex, secret }) {
+  return (
+    <>
+      <div>
+        <p>{computerChoiceHex}</p>
+        <p>{secret}</p>
+      </div>
     </>
   );
 }
