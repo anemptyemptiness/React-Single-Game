@@ -44,7 +44,7 @@ export function MoveRow({
           type="text"
           value={gameButton.title}
           onChange={(e) => {
-            if (checkCardTitleLength(e.target.value.trim())) {
+            if (checkCardTitleLength(e.target.value)) {
               setHasInputError(true);
             } else {
               setHasInputError(false);
@@ -53,7 +53,7 @@ export function MoveRow({
             setPotentialUpdatedButtons((prev) => {
               return prev.map((button, index) =>
                 index === gameButtonIndex
-                  ? { ...button, title: e.target.value.trim() }
+                  ? { ...button, title: e.target.value }
                   : button,
               );
             });
