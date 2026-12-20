@@ -10,18 +10,24 @@ export function GameFooter({
   startGame,
   finishGame,
   checkComputerChoice,
+  isHexMatch,
 }) {
   return (
     <>
       <div className="flex flex-col items-center justify-center">
         {roundState === RoundState.READY && (
-          <HMAC computerChoiceHex={computerChoiceHex} secret={secret} />
+          <HMAC computerChoiceHex={computerChoiceHex} />
         )}
         {roundState === RoundState.READY && (
-          <FinishGame onClick={finishGame} isDisabled={personChoice === undefined} />
+          <FinishGame onClick={finishGame} isDisabled={personChoice === null} />
         )}
         {roundState === RoundState.FINISHED && (
-          <GameResult gameResult={gameResult} computerChoice={computerChoice} />
+          <GameResult
+            gameResult={gameResult}
+            computerChoice={computerChoice}
+            secret={secret}
+            isHexMatch={isHexMatch}
+          />
         )}
         {roundState === RoundState.FINISHED && (
           <RestartGame onClick={startGame} />
@@ -46,12 +52,14 @@ function FinishGame({ onClick, isDisabled }) {
   );
 }
 
-function GameResult({ gameResult, computerChoice }) {
+function GameResult({ gameResult, computerChoice, secret, isHexMatch }) {
   return (
     <>
       <div>
-        <p>{gameResult}</p>
-        <p>{computerChoice}</p>
+        <p>Result: {gameResult}</p>
+        <p>ComputerChoice: {computerChoice}</p>
+        <p>Secret: {secret}</p>
+        {isHexMatch && <p>Hex Match? - {String(isHexMatch)}</p>}
       </div>
     </>
   );
@@ -77,12 +85,11 @@ function CheckComputerChoice({ onClick }) {
   );
 }
 
-function HMAC({ computerChoiceHex, secret }) {
+function HMAC({ computerChoiceHex }) {
   return (
     <>
       <div>
         <p>{computerChoiceHex}</p>
-        <p>{secret}</p>
       </div>
     </>
   );

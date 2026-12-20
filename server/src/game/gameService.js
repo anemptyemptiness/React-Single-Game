@@ -48,7 +48,6 @@ const gameService = {
         return {
             roundId: roundId,
             computerChoiceHex: crypterService.encryptMessage(roundId, computerChoice, secret),
-            secret: secret,
         };
     },
 

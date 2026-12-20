@@ -13,6 +13,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
   const [roundState, setRoundState] = useState(RoundState.LOADING);
   const [computerChoice, setComputerChoice] = useState();
   const [gameResult, setGameResult] = useState();
+  const [isHexMatch, setIsHexMatch] = useState();
 
   console.log(roundState);
   console.log(personChoice);
@@ -24,10 +25,13 @@ export function GamePanel({ gameButtons, settingsVersion }) {
       });
 
       setComputerChoiceHex(resp.computerChoiceHex);
-      setSecret(resp.secret);
       setRoundId(resp.roundId);
       setRoundState(RoundState.READY);
       setComputerChoice(null);
+      setPersonChoice(null);
+      setSecret(null);
+      setGameResult(null);
+      setIsHexMatch(null);
 
       return resp;
     } catch (error) {
@@ -47,6 +51,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
       });
 
       setGameResult(resp.result);
+      setSecret(resp.secret);
       setRoundState(RoundState.FINISHED);
       setPersonChoice(null);
 
@@ -65,6 +70,9 @@ export function GamePanel({ gameButtons, settingsVersion }) {
       });
 
       setComputerChoice(resp.computerChoice);
+      setIsHexMatch(resp.isHexMatch);
+
+      return resp;
     } catch (error) {
       console.log(`check computer choice: ${error}`);
     }
@@ -99,6 +107,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
           startGame={startGame}
           finishGame={finishGame}
           checkComputerChoice={checkComputerChoice}
+          isHexMatch={isHexMatch}
         />
       </div>
     </>

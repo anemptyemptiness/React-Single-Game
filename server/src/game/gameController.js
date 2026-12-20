@@ -24,13 +24,14 @@ const gameController = {
             gameService.checkCardList(cardList);
 
             const computerChoice = await gameService.getComputerChoice(roundId);
+            const secret = await gameService.getRoundSecret(roundId);
             const result = gameService.finishGame(
                 cardList, 
                 personChoice, 
                 computerChoice,
             );
 
-            return resp.json({ result: result });
+            return resp.json({ result: result, secret: secret });
         } catch (err) {
             next(err);
         }
