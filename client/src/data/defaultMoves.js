@@ -1,7 +1,4 @@
 import { v4 as uuidv4 } from "uuid";
-import { generateWord } from "../utils/generateCardName";
-
-const DEFAULT_CARD_COUNT = 3;
 
 export class Card {
     constructor(title) {
@@ -12,8 +9,8 @@ export class Card {
     }
 }
 
-export const gameButtons = [];
-
-for (let i = 0; i < DEFAULT_CARD_COUNT; i++) {
-    gameButtons.push(new Card(generateWord()));
-}
+export const gameButtons = [
+    new Card("Камень"),
+    new Card("Ножницы"),
+    new Card("Бумага"),
+];

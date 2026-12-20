@@ -1,11 +1,9 @@
 export function checkCardsUnique(cards, newCard) {
-    console.log(newCard)
-
-    const map = new Map();
+    const set = new Set();
 
     for (let i = 0; i < cards.length; i++) {
-        map.set(cards.at(i).title.trim(), null);
+        set.add(cards.at(i).title.trim());
     }
 
-    return map.has(newCard.title.trim());
+    return set.has(newCard.title.trim());
 }
