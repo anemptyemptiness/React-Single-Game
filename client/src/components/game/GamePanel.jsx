@@ -14,9 +14,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
   const [computerChoice, setComputerChoice] = useState();
   const [gameResult, setGameResult] = useState();
   const [isHexMatch, setIsHexMatch] = useState();
-
-  console.log(roundState);
-  console.log(personChoice);
+  const [algorithm, setAlgorithm] = useState();
 
   const startGame = useCallback(async () => {
     try {
@@ -41,7 +39,6 @@ export function GamePanel({ gameButtons, settingsVersion }) {
 
   const finishGame = useCallback(async () => {
     try {
-      console.log("FINISH CALLED");
       setRoundState(RoundState.PENDING);
 
       const resp = await apiFinishGame({
@@ -52,8 +49,9 @@ export function GamePanel({ gameButtons, settingsVersion }) {
 
       setGameResult(resp.result);
       setSecret(resp.secret);
+      setAlgorithm(resp.algorithm);
+      setComputerChoice(resp.computerChoice);
       setRoundState(RoundState.FINISHED);
-      setPersonChoice(null);
 
       return resp;
     } catch (error) {
@@ -88,27 +86,32 @@ export function GamePanel({ gameButtons, settingsVersion }) {
 
   return (
     <>
-      <div className="flex w-3/5 flex-col justify-center">
-        <GameHeader />
-        <GameBody
-          gameButtons={gameButtons}
-          personChoice={personChoice}
-          setPersonChoice={setPersonChoice}
-          roundState={roundState}
-          settingsVersion={settingsVersion}
-        />
-        <GameFooter
-          roundState={roundState}
-          personChoice={personChoice}
-          computerChoiceHex={computerChoiceHex}
-          secret={secret}
-          computerChoice={computerChoice}
-          gameResult={gameResult}
-          startGame={startGame}
-          finishGame={finishGame}
-          checkComputerChoice={checkComputerChoice}
-          isHexMatch={isHexMatch}
-        />
+      <div className="flex w-3/5 items-center justify-center">
+        <div className="flex min-h-140 max-w-150 min-w-150 flex-col gap-8 rounded-3xl border border-[#245184] bg-[#0B1930] p-8">
+          <GameHeader roundState={roundState} gameResult={gameResult} />
+          <GameBody
+            gameButtons={gameButtons}
+            personChoice={personChoice}
+            computerChoice={computerChoice}
+            setPersonChoice={setPersonChoice}
+            roundState={roundState}
+            settingsVersion={settingsVersion}
+          />
+          <GameFooter
+            roundState={roundState}
+            personChoice={personChoice}
+            computerChoiceHex={computerChoiceHex}
+            secret={secret}
+            computerChoice={computerChoice}
+            gameResult={gameResult}
+            startGame={startGame}
+            finishGame={finishGame}
+            checkComputerChoice={checkComputerChoice}
+            isHexMatch={isHexMatch}
+            roundId={roundId}
+            algorithm={algorithm}
+          />
+        </div>
       </div>
     </>
   );

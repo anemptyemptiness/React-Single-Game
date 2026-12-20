@@ -6,6 +6,7 @@ export function GameBody({
   setPersonChoice,
   roundState,
   settingsVersion,
+  computerChoice,
 }) {
   return (
     <>
@@ -15,6 +16,7 @@ export function GameBody({
         setPersonChoice={setPersonChoice}
         roundState={roundState}
         personChoice={personChoice}
+        computerChoice={computerChoice}
       />
     </>
   );

@@ -2,13 +2,39 @@ import { useState } from "react";
 import { CarouselMoveLeftButton } from "./CarouselMoveLeftButton";
 import { CarouselMoveRightButton } from "./CarouselMoveRightButton";
 import { RoundState } from "../game/states/RoundState";
+import { CardVsCard } from "../game/CardVsCard";
 
 export function CardsCarousel({
   gameButtons,
   setPersonChoice,
   roundState,
   personChoice,
+  computerChoice,
 }) {
+  return (
+    <>
+      <div className="flex items-center justify-center">
+        {roundState === RoundState.FINISHED && (
+          <CardVsCard
+            gameButtons={gameButtons}
+            personChoice={personChoice}
+            computerChoice={computerChoice}
+          />
+        )}
+        {roundState !== RoundState.FINISHED && (
+          <Carousel
+            gameButtons={gameButtons}
+            personChoice={personChoice}
+            setPersonChoice={setPersonChoice}
+            roundState={roundState}
+          />
+        )}
+      </div>
+    </>
+  );
+}
+
+function Carousel({ gameButtons, personChoice, setPersonChoice, roundState }) {
   const buttonsLength = gameButtons.length;
   const cardsPerWindow = 3;
   const cardsToRender =
@@ -33,63 +59,68 @@ export function CardsCarousel({
 
   return (
     <>
-      <div className="flex items-center justify-center">
-        {buttonsLength > cardsPerWindow && (
-          <CarouselMoveLeftButton
-            offsetValuePx={offsetValuePx}
-            setCarouselOffset={setCarouselOffset}
-            setTransitionTransform={setTransitionTransform}
-            isdisabled={transitionTransform !== "transition-none"}
-          />
-        )}
+      {buttonsLength > cardsPerWindow && (
+        <CarouselMoveLeftButton
+          offsetValuePx={offsetValuePx}
+          setCarouselOffset={setCarouselOffset}
+          setTransitionTransform={setTransitionTransform}
+          isdisabled={transitionTransform !== "transition-none"}
+        />
+      )}
 
-        <div className="w-[332px] overflow-hidden">
-          <div
-            className={`flex gap-4 ${transitionTransform} duration-300`}
-            style={{ transform: `translateX(${carouselOffset}px)` }}
-            onTransitionEnd={() => {
-              setTransitionTransform("transition-none");
-              setCarouselOffset(offsetValuePx);
+      <div className="w-[332px] overflow-hidden">
+        <div
+          className={`flex gap-4 ${transitionTransform} duration-300`}
+          style={{ transform: `translateX(${carouselOffset}px)` }}
+          onTransitionEnd={() => {
+            setTransitionTransform("transition-none");
+            setCarouselOffset(offsetValuePx);
 
-              if (carouselOffset > offsetValuePx)
-                setStartIndex((startIndex - 1 + buttonsLength) % buttonsLength);
-              else
-                setStartIndex((startIndex + 1 + buttonsLength) % buttonsLength);
-            }}
-          >
-            {buttonSlice.map((button) => {
-              let btnClassName = "hover:bg-emerald-900";
-              if (button.title === personChoice)
-                btnClassName += " bg-amber-400 ";
+            if (carouselOffset > offsetValuePx)
+              setStartIndex((startIndex - 1 + buttonsLength) % buttonsLength);
+            else
+              setStartIndex((startIndex + 1 + buttonsLength) % buttonsLength);
+          }}
+        >
+          {buttonSlice.map((button) => {
+            let defaultStyle =
+              "flex flex-col h-35 w-25 shrink-0 cursor-pointer items-center justify-center rounded-2xl border-2 text-center text-[16px] font-semibold text-[#F8FAFC] shadow-md";
+            const hoverColors = " hover:border-[#3B82F6] hover:bg-[#193B64] ";
+            const unselectedColors = "border-[#295080] bg-[#112748]";
+            const selectedColors = "bg-[#103D70] border-[#38D5FF]";
 
-              return (
-                <div
-                  className="flex h-25 w-25 shrink-0 items-center justify-center rounded-3xl border-4 border-blue-900 bg-blue-800 text-center shadow-md"
-                  key={button.id}
-                >
-                  <button
-                    className={btnClassName}
-                    onClick={() => {
-                      if (roundState === RoundState.READY) setPersonChoice(button.title);
-                    }}
-                  >
-                    {button.title}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
+            let cardStyles = [defaultStyle, hoverColors, unselectedColors];
+
+            if (button.title === personChoice) {
+              cardStyles.pop();
+              cardStyles.push(selectedColors);
+            }
+
+            return (
+              <button
+                className={cardStyles.join("")}
+                key={button.id}
+                onClick={() => {
+                  if (roundState === RoundState.READY)
+                    setPersonChoice(button.title);
+                }}
+              >
+                <div className="text-[34px]">{button.icon}</div>
+                <div>{button.title}</div>
+              </button>
+            );
+          })}
         </div>
-
-        {buttonsLength > 3 && (
-          <CarouselMoveRightButton
-            offsetValuePx={offsetValuePx}
-            setCarouselOffset={setCarouselOffset}
-            setTransitionTransform={setTransitionTransform}
-            isdisabled={transitionTransform !== "transition-none"}
-          />
-        )}
       </div>
+
+      {buttonsLength > 3 && (
+        <CarouselMoveRightButton
+          offsetValuePx={offsetValuePx}
+          setCarouselOffset={setCarouselOffset}
+          setTransitionTransform={setTransitionTransform}
+          isdisabled={transitionTransform !== "transition-none"}
+        />
+      )}
     </>
   );
 }

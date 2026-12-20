@@ -1,3 +1,4 @@
+const config = require("../config.js");
 const { gameService } = require("./gameService.js");
 
 const gameController = {
@@ -31,7 +32,12 @@ const gameController = {
                 computerChoice,
             );
 
-            return resp.json({ result: result, secret: secret });
+            return resp.json({ 
+                result: result,
+                secret: secret,
+                computerChoice: computerChoice,
+                algorithm: config.config.CRYPT_ALGORITHM,
+            });
         } catch (err) {
             next(err);
         }

@@ -1,4 +1,3 @@
-import "../../styles/Settings.css";
 import { useState } from "react";
 import { SettingsHeader } from "./SettingsHeader";
 import { SettingsBody } from "./SettingsBody";
@@ -6,8 +5,9 @@ import { SettingsFooter } from "./SettingsFooter";
 import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter";
 import { checkCardTitleLength, MAX_INPUT_LENGTH, MIN_INPUT_LENGTH } from "../../utils/cardTitleValidation";
 import { generateWord } from "../../utils/generateCardName";
-import { Card } from "../../data/defaultMoves";
+import { Card } from "../../data/defaultCards.js";
 import { checkCardsUnique } from "../../utils/cardsUniqueValidation";
+import { generateIcon } from "../../utils/generateCardIcon.js";
 
 export function SettingsMenu({
   origButtons,
@@ -75,8 +75,7 @@ export function SettingsMenu({
   };
 
   const handleAddNew = () => {
-    let newCard = new Card(generateWord());
-    console.log(newCard);
+    let newCard = new Card(generateWord(), generateIcon());
 
     while (checkCardsUnique(potentialUpdatedButtons, newCard)) newCard = new Card(generateWord());
 
@@ -89,7 +88,7 @@ export function SettingsMenu({
   return (
     <>
       <div
-        className="settings-menu fixed top-1/2 left-1/2 flex h-125 max-h-3/6 max-w-3/6 -translate-x-1/2 -translate-y-1/2 flex-col p-4"
+        className="h-[560px] max-h-[85vh] w-[520px] max-w-[90vw] border border-[#245184] bg-[#0B1930] rounded-3xl p-6"
         onClick={(e) => {
           e.stopPropagation();
         }}

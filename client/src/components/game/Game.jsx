@@ -4,7 +4,7 @@ import { GamePanel } from "./GamePanel";
 export function Game({ gameButtons, settingsVersion }) {
   return (
     <>
-      <div className="flex h-screen">
+      <div className="flex flex-1 w-full max-w-[1440px] mx-auto items-center">
         <LeftPlayer />
         <GamePanel
           gameButtons={gameButtons}

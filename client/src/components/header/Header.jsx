@@ -37,7 +37,11 @@ function SettingsButton({ origButtons, setOrigButtons, setSettingsVersion }) {
 
       {isMenuOpen && isOverlayExists && (
         <div
-          className={isOverlayExists ? "overlay" : ""}
+          className={
+            isOverlayExists
+              ? "flex bg-[rgba(0,0,0,0.65)] fixed inset-0 z-50 backdrop-blur-sm items-center justify-center"
+              : ""
+          }
           onClick={() => {
             setIsMenuOpen(false);
             setIsOverlayExists(false);
