@@ -14,6 +14,7 @@ export function SettingsFooter({
             className={"text-blue-300 active:scale-90"}
             title={"Добавить карту"}
             onClick={handleAddNew}
+            hasButtonChanges={hasButtonChanges}
           />
         </div>
 

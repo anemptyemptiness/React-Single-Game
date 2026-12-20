@@ -39,13 +39,12 @@ export function MoveRow({
         <input
           className={`flex-2 rounded-2xl border-2 focus:outline-none ${hasSettingError ? "border-red-600 focus:border-red-600" : "border-blue-600 focus:border-green-600"} borderred pl-2`}
           type="text"
-          defaultValue={gameButton.title}
+          value={gameButton.title}
           onChange={(e) => {
-            let trimmed = e.target.value.trim();
             setPotentialUpdatedButtons((prev) => {
               return prev.map((button, index) =>
                 index === gameButtonIndex
-                  ? { ...button, title: trimmed }
+                  ? { ...button, title: e.target.value }
                   : button,
               );
             });

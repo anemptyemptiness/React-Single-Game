@@ -20,7 +20,6 @@ export function SettingsMenu({
 
   const handleReset = () => {
     setPotentialUpdatedButtons(origButtons);
-    setSettingsVersion((prev) => prev + 1);
   };
 
   const handleError = (message) => {
@@ -87,7 +86,6 @@ export function SettingsMenu({
     }
 
     setPotentialUpdatedButtons([...potentialUpdatedButtons, nextCard]);
-    setSettingsVersion((prev) => prev + 1);
   };
 
   return (
