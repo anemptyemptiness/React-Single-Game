@@ -7,6 +7,7 @@ import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter";
 import { checkCardTitleLength, MAX_INPUT_LENGTH, MIN_INPUT_LENGTH } from "../../utils/cardTitleValidation";
 import { generateWord } from "../../utils/generateCardName";
 import { Card } from "../../data/defaultMoves";
+import { checkCardsUnique } from "../../utils/cardsUniqueValidation";
 
 export function SettingsMenu({
   origButtons,
@@ -74,10 +75,15 @@ export function SettingsMenu({
   };
 
   const handleAddNew = () => {
-    setPotentialUpdatedButtons([
-      ...potentialUpdatedButtons,
-      new Card(generateWord()),
-    ]);
+    let newCard = new Card(generateWord());
+    console.log(newCard);
+
+    while (checkCardsUnique(potentialUpdatedButtons, newCard)) newCard = new Card(generateWord());
+
+      setPotentialUpdatedButtons([
+        ...potentialUpdatedButtons,
+        newCard,
+      ]);
   };
 
   return (

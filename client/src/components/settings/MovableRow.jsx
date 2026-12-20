@@ -1,7 +1,6 @@
 import trashImg from "../../assets/trash.png";
 import dndImg from "../../assets/icon_drag_and_drop.png";
 import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter.jsx";
-import { useState } from "react";
 import { checkCardTitleLength } from "../../utils/cardTitleValidation.js";
 
 export function MoveRow({
