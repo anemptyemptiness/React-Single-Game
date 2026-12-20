@@ -28,8 +28,6 @@ export function MoveRow({
     });
   };
 
-  const [hasInputError, setHasInputError] = useState(false);
-
   return (
     <>
       <div className="flex w-full justify-between gap-2.5 rounded-2xl border-2 border-blue-700 p-2.5">
@@ -40,16 +38,10 @@ export function MoveRow({
           <img src={dndImg} width={20} alt="icon_dnd_pic" />
         </button>
         <input
-          className={`flex-2 rounded-2xl border-2 focus:outline-none ${hasInputError ? "border-red-600 focus:border-red-600" : "border-blue-600 focus:border-green-600"} borderred pl-2`}
+          className={`flex-2 rounded-2xl border-2 focus:outline-none ${checkCardTitleLength(gameButton.title) ? "border-red-600 focus:border-red-600" : "border-blue-600 focus:border-green-600"} borderred pl-2`}
           type="text"
           value={gameButton.title}
           onChange={(e) => {
-            if (checkCardTitleLength(e.target.value)) {
-              setHasInputError(true);
-            } else {
-              setHasInputError(false);
-            }
-
             setPotentialUpdatedButtons((prev) => {
               return prev.map((button, index) =>
                 index === gameButtonIndex

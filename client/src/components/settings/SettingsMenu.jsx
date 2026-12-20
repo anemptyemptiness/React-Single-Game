@@ -4,8 +4,9 @@ import { SettingsHeader } from "./SettingsHeader";
 import { SettingsBody } from "./SettingsBody";
 import { SettingsFooter } from "./SettingsFooter";
 import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter";
-import { cardNames } from "../../data/cardNames";
 import { checkCardTitleLength, MAX_INPUT_LENGTH, MIN_INPUT_LENGTH } from "../../utils/cardTitleValidation";
+import { generateWord } from "../../utils/generateCardName";
+import { Card } from "../../data/defaultMoves";
 
 export function SettingsMenu({
   origButtons,
@@ -40,7 +41,7 @@ export function SettingsMenu({
         return `Максимальная длина имени - ${MAX_INPUT_LENGTH}, минимальная - ${MIN_INPUT_LENGTH}`;
       }
 
-      set.add(button.title);
+      set.add(button.title.trim());
     }
 
     if (set.size !== gameButtons.length) {
@@ -73,17 +74,10 @@ export function SettingsMenu({
   };
 
   const handleAddNew = () => {
-    const nextCard = cardNames.find(
-      (card) =>
-        !potentialUpdatedButtons.some((button) => button.id === card.id),
-    );
-
-    if (!nextCard) {
-      ToastFailTopCenter("Добавлено максимальное количество карт");
-      return;
-    }
-
-    setPotentialUpdatedButtons([...potentialUpdatedButtons, nextCard]);
+    setPotentialUpdatedButtons([
+      ...potentialUpdatedButtons,
+      new Card(generateWord()),
+    ]);
   };
 
   return (
