@@ -26,11 +26,9 @@ export function CardsCarousel({ gameButtons, setPersonChoice }) {
         gameButtons.at((startIndex - 1 + i + buttonsLength) % buttonsLength),
       );
 
-  console.log(carouselOffset)
-
   return (
     <>
-      <div className="flex items-center">
+      <div className="flex justify-center items-center">
         {buttonsLength > cardsPerWindow && (
           <CarouselMoveLeftButton
             offsetValuePx={offsetValuePx}

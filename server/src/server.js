@@ -1,12 +1,16 @@
 const express = require("express");
-const cors = require("express");
+const cors = require("cors");
 const { config } = require("./config.js");
 const { gameRouter } = require("./game/gameRouter.js");
 const { connectRedis, disconnectRedis } = require("./db/redis.js");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: `http://${config.CLIENT_HOST}:${config.CLIENT_PORT}`,
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["*"],
+}));
 app.use(express.json());
 
 app.use("/api/game", gameRouter);
