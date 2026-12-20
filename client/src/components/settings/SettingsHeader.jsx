@@ -1,21 +1,17 @@
-import { SettingsButton } from "./SettingsButton";
-
-export function SettingsHeader({
-  setIsMenuOpen,
-  cardsLength,
-}) {
+export function SettingsHeader({ setIsMenuOpen, cardsLength }) {
   return (
     <>
       <div className="flex shrink-0 flex-col">
         <div className="mb-2 flex justify-between">
           <span className="">⚙ Настройки</span>
-          <SettingsButton
+          <button
             onClick={() => {
               setIsMenuOpen(false);
             }}
             className={"hover:text-red-500 active:scale-90"}
-            title={"✕"}
-          />
+          >
+            ✕
+          </button>
         </div>
 
         <hr className="h-0.5 border-0 bg-gray-600" />

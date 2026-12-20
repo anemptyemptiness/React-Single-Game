@@ -5,6 +5,7 @@ import { DragDropProvider } from "@dnd-kit/react";
 export function SettingsBody({
   potentialUpdatedButtons,
   setPotentialUpdatedButtons,
+  setHasMenuError,
 }) {
   const handleDragEnd = (event) => {
     if (event.canceled) return;
@@ -40,6 +41,7 @@ export function SettingsBody({
                   id={gameButton.id}
                   index={index}
                   setPotentialUpdatedButtons={setPotentialUpdatedButtons}
+                  setHasMenuError={setHasMenuError}
                 />
               );
             })}
@@ -56,6 +58,7 @@ function CardListItem({
   id,
   index,
   setPotentialUpdatedButtons,
+  setHasMenuError,
 }) {
   const { ref, handleRef } = useSortable({
     id: id,
@@ -71,6 +74,7 @@ function CardListItem({
           gameButton={gameButton}
           gameButtonIndex={index}
           setPotentialUpdatedButtons={setPotentialUpdatedButtons}
+          setHasMenuError={setHasMenuError}
         />
       </li>
     </>

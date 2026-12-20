@@ -3,7 +3,7 @@ import { useState } from "react";
 import { SettingsHeader } from "./SettingsHeader";
 import { SettingsBody } from "./SettingsBody";
 import { SettingsFooter } from "./SettingsFooter";
-import { ToastFailTopCenter } from "../toasts/ToastSuccessTopCenter";
+import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter";
 import { cardNames } from "../../data/cardNames";
 
 export function SettingsMenu({
@@ -14,9 +14,11 @@ export function SettingsMenu({
 }) {
   const [potentialUpdatedButtons, setPotentialUpdatedButtons] =
     useState(origButtons);
+  const [hasMenuError, setHasMenuError] = useState(false);
 
-  const isButtonsChanged =
-    JSON.stringify(potentialUpdatedButtons) !== JSON.stringify(origButtons);
+  if (JSON.stringify(potentialUpdatedButtons) !== JSON.stringify(origButtons)) {
+    setHasMenuError(true);
+  }
 
   let cardsLength = potentialUpdatedButtons.length;
   potentialUpdatedButtons.map((button) => {
@@ -50,7 +52,8 @@ export function SettingsMenu({
 
   const handleAddNew = () => {
     const nextCard = cardNames.find(
-      (card) => !potentialUpdatedButtons.some((btn) => btn.id === card.id),
+      (card) =>
+        !potentialUpdatedButtons.some((button) => button.id === card.id),
     );
 
     if (!nextCard) {
@@ -77,9 +80,10 @@ export function SettingsMenu({
         <SettingsBody
           potentialUpdatedButtons={potentialUpdatedButtons}
           setPotentialUpdatedButtons={setPotentialUpdatedButtons}
+          setHasMenuError={setHasMenuError}
         />
         <SettingsFooter
-          isButtonsChanged={isButtonsChanged}
+          hasMenuError={hasMenuError}
           handleReset={handleReset}
           handleApply={handleApply}
           handleAddNew={handleAddNew}
