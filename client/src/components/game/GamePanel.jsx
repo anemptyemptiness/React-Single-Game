@@ -6,8 +6,8 @@ import { RoundState } from "./states/RoundState";
 import { apiCheckComputerChoice, apiFinishGame, apiStartGame } from "../../api/game";
 
 export function GamePanel({ gameButtons, settingsVersion }) {
-  const [personChoice, setPersonChoice] = useState();
-  const [computerChoiceHex, setComputerChoiceHex] = useState();
+  const [personChoice, setPersonChoice] = useState(null);
+  const [computerChoiceHex, setComputerChoiceHex] = useState(null);
   const [secret, setSecret] = useState();
   const [roundId, setRoundId] = useState();
   const [roundState, setRoundState] = useState(RoundState.LOADING);
@@ -27,6 +27,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
       setSecret(resp.secret);
       setRoundId(resp.roundId);
       setRoundState(RoundState.READY);
+      setComputerChoice(null);
 
       return resp;
     } catch (error) {

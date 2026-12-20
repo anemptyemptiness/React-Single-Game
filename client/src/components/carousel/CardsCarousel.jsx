@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CarouselMoveLeftButton } from "./CarouselMoveLeftButton";
 import { CarouselMoveRightButton } from "./CarouselMoveRightButton";
+import { RoundState } from "../game/states/RoundState";
 
 export function CardsCarousel({
   gameButtons,
@@ -15,7 +16,6 @@ export function CardsCarousel({
   const offsetValuePx = -116;
 
   const [startIndex, setStartIndex] = useState(0);
-  const [chosenButtonId, setChosenButtonId] = useState("");
   const [carouselOffset, setCarouselOffset] = useState(
     buttonsLength === cardsPerWindow ? 0 : offsetValuePx,
   );
@@ -59,7 +59,7 @@ export function CardsCarousel({
           >
             {buttonSlice.map((button) => {
               let btnClassName = "hover:bg-emerald-900";
-              if (button.id === chosenButtonId)
+              if (button.title === personChoice)
                 btnClassName += " bg-amber-400 ";
 
               return (
@@ -70,8 +70,7 @@ export function CardsCarousel({
                   <button
                     className={btnClassName}
                     onClick={() => {
-                      setPersonChoice(button.title);
-                      setChosenButtonId(button.id);
+                      if (roundState === RoundState.READY) setPersonChoice(button.title);
                     }}
                   >
                     {button.title}
