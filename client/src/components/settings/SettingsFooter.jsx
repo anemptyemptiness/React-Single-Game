@@ -1,7 +1,7 @@
 import { SettingsButton } from "./SettingsButton";
 
 export function SettingsFooter({
-  hasMenuError,
+  hasButtonChanges,
   handleReset,
   handleApply,
   handleAddNew,
@@ -10,12 +10,11 @@ export function SettingsFooter({
     <>
       <div className="mt-4 shrink-0">
         <div className="flex h-10 w-full flex-row items-center justify-center rounded-md border-2 border-blue-300">
-          <button
-            onClick={handleAddNew}
+          <SettingsButton
             className={"text-blue-300 active:scale-90"}
-          >
-            Добавить карту
-          </button>
+            title={"Добавить карту"}
+            onClick={handleAddNew}
+          />
         </div>
 
         <div className="mt-2 flex w-full gap-4">
@@ -23,7 +22,7 @@ export function SettingsFooter({
             <div className="flex flex-1 items-center justify-center rounded-md border-2 border-blue-300">
               <SettingsButton
                 className={"text-blue-300 active:scale-90"}
-                hasMenuError={hasMenuError}
+                hasButtonChanges={hasButtonChanges}
                 title={"Сбросить"}
                 onClick={handleReset}
               />
@@ -33,7 +32,7 @@ export function SettingsFooter({
           <div className="flex flex-1 items-center justify-center rounded-md border-2 border-blue-300">
             <SettingsButton
               className={"text-blue-300 active:scale-90"}
-              hasMenuError={hasMenuError}
+              hasButtonChanges={hasButtonChanges}
               title={"Применить"}
               onClick={handleApply}
             />

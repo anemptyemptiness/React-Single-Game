@@ -1,10 +1,10 @@
-export function SettingsButton({ onClick, hasMenuError, className, title }) {
+export function SettingsButton({ onClick, hasButtonChanges, className, title }) {
   return (
     <>
       <button
         onClick={onClick}
-        className={`${className} ${hasMenuError ? "text-red-500" : "text-green-500"}`}
-        disabled={hasMenuError}
+        className={`${className} ${hasButtonChanges ? "text-red-500" : "text-green-500"}`}
+        disabled={hasButtonChanges}
       >
         {title}
       </button>
