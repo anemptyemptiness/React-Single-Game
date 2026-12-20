@@ -3,8 +3,8 @@ export function SettingsButton({ onClick, hasButtonChanges, className, title }) 
     <>
       <button
         onClick={onClick}
-        className={`${className} ${!hasButtonChanges ? "text-red-500" : "text-green-500"}`}
-        disabled={!hasButtonChanges}
+        className={className}
+        disabled={hasButtonChanges !== undefined ? !hasButtonChanges : undefined}
       >
         {title}
       </button>

@@ -5,9 +5,7 @@ import { SettingsBody } from "./SettingsBody";
 import { SettingsFooter } from "./SettingsFooter";
 import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter";
 import { cardNames } from "../../data/cardNames";
-
-const MAX_INPUT_LENGTH = 10;
-const MIN_INPUT_LENGTH = 2;
+import { checkCardTitleLength, MAX_INPUT_LENGTH, MIN_INPUT_LENGTH } from "../../utils/cardTitleValidation";
 
 export function SettingsMenu({
   origButtons,
@@ -38,7 +36,7 @@ export function SettingsMenu({
 
     const set = new Set();
     for (const button of gameButtons) {
-      if (button.title.length < MIN_INPUT_LENGTH || button.title.length > MAX_INPUT_LENGTH) {
+      if (checkCardTitleLength(button.title)) {
         return `Максимальная длина имени - ${MAX_INPUT_LENGTH}, минимальная - ${MIN_INPUT_LENGTH}`;
       }
 

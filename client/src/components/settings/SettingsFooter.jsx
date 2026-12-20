@@ -14,7 +14,6 @@ export function SettingsFooter({
             className={"text-blue-300 active:scale-90"}
             title={"Добавить карту"}
             onClick={handleAddNew}
-            hasButtonChanges={hasButtonChanges}
           />
         </div>
 
@@ -22,7 +21,7 @@ export function SettingsFooter({
           <div className="flex flex-1 gap-2">
             <div className="flex flex-1 items-center justify-center rounded-md border-2 border-blue-300">
               <SettingsButton
-                className={"text-blue-300 active:scale-90"}
+                className={`text-blue-300 active:scale-90 ${!hasButtonChanges ? "text-red-500" : "text-green-500"}`}
                 hasButtonChanges={hasButtonChanges}
                 title={"Сбросить"}
                 onClick={handleReset}
@@ -32,7 +31,7 @@ export function SettingsFooter({
 
           <div className="flex flex-1 items-center justify-center rounded-md border-2 border-blue-300">
             <SettingsButton
-              className={"text-blue-300 active:scale-90"}
+              className={`text-blue-300 active:scale-90 ${!hasButtonChanges ? "text-red-500" : "text-green-500"}`}
               hasButtonChanges={hasButtonChanges}
               title={"Применить"}
               onClick={handleApply}
