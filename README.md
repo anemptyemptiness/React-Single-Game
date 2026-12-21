@@ -28,8 +28,8 @@ npm run dev
 ```
 
 ## Демонстрация приложения
-![alt text](../client/docs/assets/doc_pic_1.jpg)
+![alt text](./client/docs/assets/doc_pic_1.jpg)
 
-![alt text](../client/docs/assets/doc_pic_2.jpg)
+![alt text](./client/docs/assets/doc_pic_2.jpg)
 
-![alt text](../client/docs/assets/doc_pic_3.jpg)
+![alt text](./client/docs/assets/doc_pic_3.jpg)
