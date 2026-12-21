@@ -1,16 +1,35 @@
-# React + Vite
+# Задание 4
+## Автор
+Dmitry Nerusskov. Itransition Internship.
+### Стек
+**Фронтенд**:
+- _React_
+- _Vite_
+- _Tailwind CSS_
+- _dnd-kit_
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Бэкенд**:
+- _NodeJS_
+- _Express_
 
-Currently, two official plugins are available:
+**Хранилище**:
+- _Redis_
+### Запуск
+Для запуска клиента перейти в директорию **_client/_**, настроить **_.env.development_** и выполнить команды:
+```
+npm i
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Для запуска сервера перейти в директорию **_server/_**, настроить **_.env_** и выполнить команды:
+```
+npm i
+npm run dev
+```
 
-## React Compiler
+## Демонстрация приложения
+![alt text](../client/docs/assets/doc_pic_1.jpg)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![alt text](../client/docs/assets/doc_pic_2.jpg)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![alt text](../client/docs/assets/doc_pic_3.jpg)
