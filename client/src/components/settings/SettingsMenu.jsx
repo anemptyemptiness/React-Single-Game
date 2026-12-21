@@ -88,7 +88,7 @@ export function SettingsMenu({
   return (
     <>
       <div
-        className="h-[560px] max-h-[85vh] w-[520px] max-w-[90vw] border border-[#245184] bg-[#0B1930] rounded-3xl p-6"
+        className="flex flex-col h-[560px] max-h-[85vh] w-[520px] max-w-[90vw] border border-[#245184] bg-[#0B1930] rounded-3xl p-6"
         onClick={(e) => {
           e.stopPropagation();
         }}

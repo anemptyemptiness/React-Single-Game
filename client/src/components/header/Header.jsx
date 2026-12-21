@@ -26,20 +26,23 @@ function SettingsButton({ origButtons, setOrigButtons, setSettingsVersion }) {
   return (
     <>
       <button
-        className="settings-btn"
+        className="h-11 p-1 cursor-pointer rounded-xl border border-[#295080] bg-[#112748] text-[16px] font-semibold text-[#E2E8F0] transition-all duration-200 hover:border-[#38D5FF] hover:bg-[#193B64] hover:text-[#FFFFFF] selection:active:scale-95"
         onClick={() => {
           setIsMenuOpen(true);
           setIsOverlayExists(true);
         }}
       >
-        <span>⚙ Настройки</span>
+        <div className="flex flex-row gap-1">
+          <span className="h-5 w-5">⚙</span>
+          <span>Настройки</span>
+        </div>
       </button>
 
       {isMenuOpen && isOverlayExists && (
         <div
           className={
             isOverlayExists
-              ? "flex bg-[rgba(0,0,0,0.65)] fixed inset-0 z-50 backdrop-blur-sm items-center justify-center"
+              ? "fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.65)] backdrop-blur-sm"
               : ""
           }
           onClick={() => {

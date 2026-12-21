@@ -28,7 +28,7 @@ export function SettingsBody({
   return (
     <>
       <DragDropProvider onDragEnd={handleDragEnd}>
-        <div className="mt-4 flex-1 justify-between overflow-y-auto">
+        <div className="mt-4 flex-1 min-h-0 overflow-y-auto">
           <ul className="flex flex-col gap-2">
             {potentialUpdatedButtons.map((gameButton, index) => {
               if (!gameButton.visible) return <li key={gameButton.id}></li>;

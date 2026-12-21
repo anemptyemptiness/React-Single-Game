@@ -1,5 +1,4 @@
 import trashImg from "../../assets/trash.png";
-import dndImg from "../../assets/icon_drag_and_drop.png";
 import { ToastFailTopCenter } from "../toasts/ToastFailTopCenter.jsx";
 import { checkCardTitleLength } from "../../utils/cardTitleValidation.js";
 
@@ -29,15 +28,15 @@ export function MoveRow({
 
   return (
     <>
-      <div className="flex w-full justify-between gap-2.5 rounded-2xl border-2 border-blue-700 p-2.5">
+      <div className="flex h-14 items-center justify-center gap-3 rounded-xl border border-[#245184] bg-[#112748] p-2 hover:bg-[#163458]">
         <button
           ref={handleRef}
-          className="rounded-3xl bg-blue-900 active:scale-90"
+          className="cursor-grab rounded-3xl selection:cursor-grabbing active:scale-90"
         >
-          <img src={dndImg} width={20} alt="icon_dnd_pic" />
+          <span className="text-2xl text-[#7797BD]">⠿</span>
         </button>
         <input
-          className={`flex-2 rounded-2xl border-2 focus:outline-none ${checkCardTitleLength(gameButton.title) ? "border-red-600 focus:border-red-600" : "border-blue-600 focus:border-green-600"} borderred pl-2`}
+          className={`h-9 min-w-0 flex-1 rounded-lg border-2 bg-[#091830] text-[#F8FAFC] focus:outline-none ${checkCardTitleLength(gameButton.title) ? "border-red-600 focus:border-red-600" : "border-blue-600 focus:border-green-600"} pl-2`}
           type="text"
           value={gameButton.title}
           onChange={(e) => {
@@ -51,8 +50,11 @@ export function MoveRow({
           }}
           required={true}
         />
-        <button className="active:scale-90" onClick={handleDeleteCard}>
-          <img width={16} src={trashImg} alt="trash_pic" />
+        <button
+          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[#451D2A] active:scale-90"
+          onClick={handleDeleteCard}
+        >
+          <img className="h-4.5 w-4.5" src={trashImg} alt="trash_pic" />
         </button>
       </div>
     </>
