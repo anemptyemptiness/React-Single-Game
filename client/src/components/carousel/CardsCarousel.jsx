@@ -105,7 +105,6 @@ function Carousel({ gameButtons, personChoice, setPersonChoice, roundState }) {
                     setPersonChoice(button.title);
                 }}
               >
-                <div className="text-[34px]">{button.icon}</div>
                 <div>{button.title}</div>
               </button>
             );

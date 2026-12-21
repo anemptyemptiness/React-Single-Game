@@ -28,7 +28,7 @@ export function MoveRow({
 
   return (
     <>
-      <div className="flex h-14 items-center justify-center gap-3 rounded-xl border border-[#245184] bg-[#112748] p-2 hover:bg-[#163458]">
+      <div className="flex h-14 items-center justify-center gap-3 rounded-xl border border-[#245184] bg-[#3d0e3b] p-2 hover:bg-[#163458]">
         <button
           ref={handleRef}
           className="cursor-grab rounded-3xl selection:cursor-grabbing active:scale-90"

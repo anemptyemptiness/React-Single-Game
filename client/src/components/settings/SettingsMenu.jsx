@@ -7,7 +7,6 @@ import { checkCardTitleLength, MAX_INPUT_LENGTH, MIN_INPUT_LENGTH } from "../../
 import { generateWord } from "../../utils/generateCardName";
 import { Card } from "../../data/defaultCards.js";
 import { checkCardsUnique } from "../../utils/cardsUniqueValidation";
-import { generateIcon } from "../../utils/generateCardIcon.js";
 
 export function SettingsMenu({
   origButtons,
@@ -75,7 +74,7 @@ export function SettingsMenu({
   };
 
   const handleAddNew = () => {
-    let newCard = new Card(generateWord(), generateIcon());
+    let newCard = new Card(generateWord());
 
     while (checkCardsUnique(potentialUpdatedButtons, newCard)) newCard = new Card(generateWord());
 
@@ -88,7 +87,7 @@ export function SettingsMenu({
   return (
     <>
       <div
-        className="flex flex-col h-[560px] max-h-[85vh] w-[520px] max-w-[90vw] border border-[#245184] bg-[#0B1930] rounded-3xl p-6"
+        className="flex flex-col h-[560px] max-h-[85vh] w-[520px] max-w-[90vw] border border-[#245184] bg-[#420b27] rounded-3xl p-6"
         onClick={(e) => {
           e.stopPropagation();
         }}

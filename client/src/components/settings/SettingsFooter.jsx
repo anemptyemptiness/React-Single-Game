@@ -15,7 +15,7 @@ export function SettingsFooter({
         <div className="flex">
           <SettingsButton
             className={
-              "h-11 w-full rounded-xl border-dashed border-[#3B82F6] bg-[#112748] text-[#67D4FF] hover:bg-[#163458] active:scale-90" +
+              "h-11 w-full rounded-xl border-dashed border-[#3B82F6] bg-[#112748] text-[#67D4FF] hover:bg-[#410f36] active:scale-90" +
               buttonsStyles
             }
             title={"Добавить карту"}

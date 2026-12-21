@@ -87,7 +87,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
   return (
     <>
       <div className="flex w-3/5 items-center justify-center">
-        <div className="flex min-h-140 max-w-150 min-w-150 flex-col gap-8 rounded-3xl border border-[#245184] bg-[#0B1930] p-8">
+        <div className="flex min-h-140 max-w-150 min-w-150 flex-col gap-8 rounded-3xl border border-[#245184] bg-[#300b1a] p-8">
           <GameHeader roundState={roundState} gameResult={gameResult} />
           <GameBody
             gameButtons={gameButtons}
