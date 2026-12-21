@@ -47,7 +47,7 @@ const gameRepository = {
             const secret = await redis.get(roundId + SECRET_SUFFIX);
             return secret;
         } catch (err) {
-            console.log(`Repository saveRoundSecret error: ${err}`);
+            console.log(`Repository getRoundSecret error: ${err}`);
         }
     },
 }

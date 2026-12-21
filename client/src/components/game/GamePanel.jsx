@@ -56,7 +56,7 @@ export function GamePanel({ gameButtons, settingsVersion }) {
       return resp;
     } catch (error) {
       setRoundState(RoundState.READY);
-      console.log(`start game: ${error}`);
+      console.log(`finish game: ${error}`);
     }
   }, [gameButtons, personChoice, roundId])
 
