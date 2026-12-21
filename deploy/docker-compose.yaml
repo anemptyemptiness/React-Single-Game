@@ -1,0 +1,32 @@
+services:
+  server:
+    build:
+      context: ../server
+      dockerfile: Dockerfile
+    container_name: single-game-server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: "production"
+      CLIENT_HOST: "localhost"
+      CLIENT_PORT: 5173
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: 3001
+      CRYPT_ALGORITHM: "sha256"
+      CRYPT_SECRET: "secret"
+      REDIS_URL: redis://redis:6379
+      REDIS_ROUND_TTL: 3600
+    ports: 
+      - 3001:3001
+    depends_on:
+      redis:
+        condition: service_healthy
+  
+  redis:
+    image: redis:latest
+    container_name: redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
